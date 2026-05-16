@@ -1,0 +1,51 @@
+# dependencies
+node_modules/
+
+# nextjs
+.next/
+out/
+
+# logs
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+
+# env files
+.env
+.env.local
+.env.development.local
+.env.production.local
+
+# build
+dist/
+build/
+
+# cache
+.cache/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+
+# OS
+.DS_Store
+Thumbs.db
+
+# temp
+tmp/
+temp/
+
+# uploads (optional)
+uploads/
+
+# test coverage
+coverage/
+
+# lock files (optional if team decides)
+package-lock.json
+
+# Docker
+docker-data/

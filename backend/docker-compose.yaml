@@ -1,0 +1,37 @@
+services:
+  student-service:
+    build: ./services/student-service
+    ports:
+      - "4002:4002"
+    environment:
+      - PORT=4002
+      - MONGO_URI=${STUDENT_MONGO_URI}
+
+  enrollment-service:
+    build: ./services/enrollment-service
+    ports:
+      - "4003:4003"
+    environment:
+      - PORT=4003
+      - MONGO_URI=${ENROLLMENT_MONGO_URI}
+      - STUDENT_SERVICE_URL=${STUDENT_SERVICE_URL}
+      - COURSE_SERVICE_URL=${COURSE_SERVICE_URL}
+
+  course-service:
+    build: ./services/course-service
+    ports:
+      - "4001:4001"
+    environment:
+      - PORT=4001
+      - MONGO_URI=${COURSE_MONGO_URI}
+
+  api-gateway:
+    build: ./api-gateway
+    ports:
+      - "5000:5000"
+    environment:
+      - PORT=5000
+      - STUDENT_SERVICE_URL=${STUDENT_SERVICE_URL}
+      - ENROLLMENT_SERVICE_URL=${ENROLLMENT_SERVICE_URL}
+      - COURSE_SERVICE_URL=${COURSE_SERVICE_URL}
+
